@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo Trip Guide 2024</title>
+    <style>
+        /* --- 基礎設定 --- */
+        :root {
+            --primary-color: #D4AF37; /* 銀杏金 */
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f9f9f9;
+            --bg-white: #fff;
+            --accent-blue: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* --- 頁首 Hero Section --- */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--primary-color);
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .dates {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* --- 容器 --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- 行程總覽表格 --- */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .center-wrap { text-align: center; }
+
+        .overview-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .overview-table th, .overview-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .overview-table th {
+            background-color: var(--accent-blue);
+            color: white;
+            font-weight: 500;
+        }
+
+        .overview-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- 每日詳細行程 (時間軸設計) --- */
+        .day-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .day-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .day-date {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-time {
+            min-width: 90px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            padding-top: 2px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 15px;
+            border-left: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .timeline-item:last-child .timeline-content {
+            border-left: 2px solid transparent; /* 最後一個不需要線 */
+        }
+
+        .activity {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .location {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #555;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .flight-info {
+            background-color: #eef6fc;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            border-left: 4px solid #3498db;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* --- 手機版優化 --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .overview-table { font-size: 0.75rem; }
+            .timeline-time { min-width: 70px; font-size: 0.85rem; }
+            .day-card { padding: 15px; }
+        }
+        
+        /* --- Print Style --- */
+        @media print {
+            body { background: white; }
+            header { background: white; color: black; border-bottom: 2px solid black; }
+            .day-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .subtitle { color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TOKYO TRIP GUIDE</h1>
+        <div class="subtitle">旅遊手冊・観光ガイド</div>
+        <div class="dates">2024/12/5 – 12/7</div>
+    </header>
+
+    <div class="container">
+
+        <div class="center-wrap">
+            <h2 class="section-title">行程總覽 Overview</h2>
+        </div>
+        <table class="overview-table">
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    <th>上午 Morning</th>
+                    <th>下午 Afternoon</th>
+                    <th>晚上 Night</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>12/5 (Fri)</td>
+                    <td>✈️ TPE→NRT (05:20)</td>
+                    <td>抵達 / 新宿Check-in</td>
+                    <td>表參道燈海・青山散策</td>
+                </tr>
+                <tr>
+                    <td>12/6 (Sat)</td>
+                    <td>外苑前銀杏並木</td>
+                    <td>Kanto Family / 逛街</td>
+                    <td>東京鐵塔夜景</td>
+                </tr>
+                <tr>
+                    <td>12/7 (Sun)</td>
+                    <td>東京車站燈景</td>
+                    <td>角落生物店 / 購物</td>
+                    <td>✈️ NRT→TPE (23:25)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-title">Day 1 抵達與表參道</div>
+                <div class="day-date">12/5 (Fri)</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">15:20</div>
+                <div class="timeline-content">
+                    <div class="activity">抵達成田機場 (NRT)</div>
+                    <div class="location">成田機場</div>
+                    <div class="flight-info">✈️ 入境、領取行李</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">16:00</div>
+                <div class="timeline-content">
+                    <div class="activity">前往新宿</div>
+                    <div class="location">交通</div>
+                    <div class="note">搭乘 N’EX 或 Skyliner</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">17:30</div>
+                <div class="timeline-content">
+                    <div class="activity">代代木公園 銀杏大道</div>
+                    <div class="location">代代木 / 澀谷</div>
+                    <div class="note">✨ 銀杏盛季，拍照絕佳點</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">18:40</div>
+                <div class="timeline-content">
+                    <div class="activity">表參道聖誕燈海</div>
+                    <div class="location">Omotesando</div>
+                    <div class="note">享受高級感燈飾氛圍</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">19:00</div>
+                <div class="timeline-content">
+                    <div class="activity">青山 & 表參道逛街</div>
+                    <div class="location">青山 / 表參道</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">21:00</div>
+                <div class="timeline-content">
+                    <div class="activity">晚餐 Dinner</div>
+                    <div class="location">青山</div>
+                    <div class="note">推薦：CICADA / Flower Market Café</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">22:00</div>
+                <div class="timeline-content">
+                    <div class="activity">返回飯店休息</div>
+                    <div class="location">新宿</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-title">Day 2 銀杏與東京塔</div>
+                <div class="day-date">12/6 (Sat)</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">09:00</div>
+                <div class="timeline-content">
+                    <div class="activity">外苑前 銀杏並木散步</div>
+                    <div class="location">外苑前</div>
+                    <div class="note">🍂 東京最美銀杏景點</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">10:30</div>
+                <div class="timeline-content">
+                    <div class="activity">早午餐 & 逛街</div>
+                    <div class="location">表參道</div>
+                    <div class="note">Espresso / Bakery</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">12:00</div>
+                <div class="timeline-content">
+                    <div class="activity">午餐：Kanto Family</div>
+                    <div class="location">表參道</div>
+                    <div class="note">與家人聚餐</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">14:00</div>
+                <div class="timeline-content">
+                    <div class="activity">Omotesando Hills 購物</div>
+                    <div class="location">表參道</div>
+                    <div class="note">高級百貨巡禮</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">15:30</div>
+                <div class="timeline-content">
+                    <div class="activity">新宿百貨 & 和服店</div>
+                    <div class="location">新宿</div>
+                    <div class="note">伊勢丹百貨 / 夢館</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">18:00</div>
+                <div class="timeline-content">
+                    <div class="activity">晚餐</div>
+                    <div class="location">新宿</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">19:00</div>
+                <div class="timeline-content">
+                    <div class="activity">東京鐵塔夜景 & 聖誕市集</div>
+                    <div class="location">芝公園 / 六本木</div>
+                    <div class="note">🎄 若天氣佳可遠眺富士山輪廓</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-title">Day 3 東京車站與返程</div>
+                <div class="day-date">12/7 (Sun)</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">09:00</div>
+                <div class="timeline-content">
+                    <div class="activity">退房、寄放行李</div>
+                    <div class="location">新宿飯店</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">09:30</div>
+                <div class="timeline-content">
+                    <div class="activity">經典景點巡禮</div>
+                    <div class="location">淺草</div>
+                    <div class="note">雷門、仲見世通</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">10:00</div>
+                <div class="timeline-content">
+                    <div class="activity">角色一番街 Character Street</div>
+                    <div class="location">東京車站 B1</div>
+                    <div class="note">🧸 角落生物店、正能量企鵝、LEGO</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">11:00</div>
+                <div class="timeline-content">
+                    <div class="activity">新宿購物自由行</div>
+                    <div class="location">新宿</div>
+                    <div class="note">最後衝刺與午餐</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">15:00</div>
+                <div class="timeline-content">
+                    <div class="activity">前往成田機場</div>
+                    <div class="location">新宿 → NRT</div>
+                    <div class="note">預留時間辦理登機</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">19:20</div>
+                <div class="timeline-content">
+                    <div class="activity">搭機返台</div>
+                    <div class="location">NRT → TPE</div>
+                    <div class="flight-info">✈️ 19:20 起飛 - 23:25 抵達</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2024 Tokyo Trip Guide | Have a safe flight!</p>
+    </footer>
+
+</body>
+</html>
